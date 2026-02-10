@@ -1,0 +1,28 @@
+FROM python:3.10-slim
+
+WORKDIR /app
+
+RUN pip install --no-cache-dir --timeout=300 \
+    pytest==8.3.4 \
+    pytest-asyncio==0.25.2 \
+    pytest-cov==6.0.0 \
+    json5==0.10.0 \
+    pydantic==2.11.4 \
+    requests
+
+# Create stub modules for native deps not needed by tests
+RUN mkdir -p /app/stubs/zenoh /app/stubs/zenoh_msgs /app/stubs/singleton /app/stubs/cv2 /app/stubs/ultralytics && \
+    touch /app/stubs/zenoh/__init__.py && \
+    touch /app/stubs/zenoh_msgs/__init__.py && \
+    touch /app/stubs/singleton/__init__.py && \
+    touch /app/stubs/cv2/__init__.py && \
+    touch /app/stubs/ultralytics/__init__.py
+
+ENV PYTHONPATH=/app/stubs:/app/src
+
+COPY src/ src/
+COPY tests/ tests/
+COPY config/ config/
+COPY pyproject.toml .
+
+CMD ["python", "-m", "pytest", "tests/actions/privacy_guard/", "tests/inputs/plugins/test_vlm_privacy_detector.py", "-v", "--tb=short"]

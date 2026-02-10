@@ -1,0 +1,13 @@
+ultralytics==8.3.156
+opencv-python==4.11.0.86
+python-dotenv==1.0.1
+json5==0.10.0
+jsonschema==4.23.0
+pydantic>=2.0.0
+openai==1.60.1
+fastapi==0.115.8
+uvicorn==0.34.0
+websockets==13.1
+eclipse-zenoh==1.4.0
+pycdr2==1.0.0
+numpy==2.0.2

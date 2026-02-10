@@ -1,0 +1,11 @@
+{
+  "id": "privacy-guard-01",
+  "name": "Privacy Guard Pro",
+  "version": "1.0.0",
+  "description": "A contextual perception layer that uses real-time YOLO object detection to identify sensitive data (documents, screens, keyboards, phones) and physically diverts the robot's gaze to ensure privacy.",
+  "author": "Independent Developer",
+  "permissions": ["camera", "head_control", "tts", "movement"],
+  "entry_point": "src/run.py",
+  "config": "config/privacy_guard.json5",
+  "category": "Security"
+}
