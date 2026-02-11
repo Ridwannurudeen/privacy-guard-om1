@@ -66,7 +66,25 @@ Or update the `api_key` field in the config.
 
 ## Running
 
+### On physical hardware
+
 Import the `privacy_guard.json5` config into the OM1 runtime or upload it directly to the [OpenMind App Store](https://portal.openmind.org/om-config).
+
+### In Gazebo simulation
+
+No physical robot required. Use the simulation-ready config:
+
+```bash
+# 1. Launch Gazebo with the OM1 simulation environment
+ros2 launch go2_sdk sensor_launch.py use_sim:=true
+
+# 2. Run OM1 with the Gazebo config
+python main.py --config config/privacy_guard_gazebo.json5
+```
+
+The Gazebo config uses `camera_index: 10` to read from the virtual camera device that Gazebo streams to via ffmpeg. Everything else (threat detection, mode transitions, actions) works identically to physical hardware.
+
+See the [OM1 Gazebo docs](https://docs.openmind.org/simulators/gazebo) for full simulation setup instructions.
 
 ## Testing
 
@@ -80,11 +98,14 @@ The test suite covers the VLM detector, action interface, and both ROS2 and WebS
 
 This app is published on the OpenMind BrainPack App Store. You can find it under the **Security** category.
 
-### Supported robots
+### Supported platforms
 
-- Unitree Go2
-- Unitree G1
-- TurtleBot
+| Platform | Config | Notes |
+|----------|--------|-------|
+| Unitree Go2 | `privacy_guard.json5` | Physical hardware, camera index 0 |
+| Unitree G1 | `privacy_guard.json5` | Physical hardware, camera index 0 |
+| TurtleBot | `privacy_guard.json5` | Physical hardware, camera index 0 |
+| Gazebo (sim) | `privacy_guard_gazebo.json5` | No hardware required, camera index 10 |
 
 ## License
 
